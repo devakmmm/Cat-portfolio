@@ -1237,7 +1237,11 @@
   <!-- Cat Animated Background -->
   <div class="cat-bg">
     <div class="cat-anim">
-      <img src="walking-cat.gif" class="walking-cat" alt="Walking cat" />
+      <video class="walking-cat" autoplay loop muted playsinline>
+        <source src="walking-cat.mp4" type="video/mp4">
+        <source src="walking-cat.webm" type="video/webm">
+        <img src="walking-cat.gif" alt="Walking cat" class="walking-cat" />
+      </video>
     </div>
   </div>
   <style>
@@ -1256,13 +1260,18 @@
       pointer-events: none;
       animation: walk 18s linear infinite;
     }
-    .cat-anim img.walking-cat {
+    .cat-anim .walking-cat {
       width: 340px;
       height: auto;
       display: block;
       object-fit: contain;
       filter: drop-shadow(0 8px 20px rgba(0,0,0,0.35));
       will-change: transform;
+      border-radius: 10px;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
     }
     .cat-body {
       position: absolute;
